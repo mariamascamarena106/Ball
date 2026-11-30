@@ -60,6 +60,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (context.performed)
         {
+            Debug.Log("Salto");
             rb.AddForce(Vector3.up * fuerzaSalto, ForceMode.Impulse);
         }
     }
