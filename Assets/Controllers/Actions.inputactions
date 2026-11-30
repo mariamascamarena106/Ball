@@ -1,13 +1,13 @@
 {
     "version": 1,
-    "name": "Controller",
+    "name": "Actions",
     "maps": [
         {
             "name": "Player",
             "id": "ece4d9a8-ceb8-45bf-a831-835d1b946560",
             "actions": [
                 {
-                    "name": "Mov",
+                    "name": "Move",
                     "type": "Value",
                     "id": "bf1ee8aa-88f5-4be8-b0a0-21ce57099311",
                     "expectedControlType": "",
@@ -33,7 +33,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mov",
+                    "action": "Move",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -44,7 +44,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mov",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -55,7 +55,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mov",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -66,7 +66,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mov",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -77,7 +77,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mov",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
