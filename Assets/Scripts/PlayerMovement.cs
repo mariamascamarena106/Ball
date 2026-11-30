@@ -56,7 +56,6 @@ public class PlayerMovement : MonoBehaviour
 
     public void Jump(InputAction.CallbackContext context)
     {
-        Vector3 jump = saltar.ReadValue<Vector2>();
 
         if (context.performed)
         {
