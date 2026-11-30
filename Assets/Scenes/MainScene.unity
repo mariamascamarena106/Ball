@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 6244270}
   m_Layer: 0
   m_Name: ' Player parent'
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 144234277}
   m_Layer: 0
   m_Name: Lento
-  m_TagString: Untagged
+  m_TagString: Lento
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -832,7 +832,7 @@ GameObject:
   - component: {fileID: 1024616855}
   m_Layer: 0
   m_Name: Rapido
-  m_TagString: Untagged
+  m_TagString: "R\xE1pido"
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -924,7 +924,7 @@ Transform:
   m_GameObject: {fileID: 1024616854}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -3.21, y: 0.06, z: 0.01}
+  m_LocalPosition: {x: -3.64, y: 0.06, z: 0.01}
   m_LocalScale: {x: 0.80000025, y: 0.3, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
