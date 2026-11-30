@@ -46,7 +46,6 @@ public class PlayerMovement : MonoBehaviour
         fuerzaDireccion.x = movement.x * fuerzaMovimiento;
         fuerzaDireccion.y = movement.y * fuerzaMovimiento;
 
-        
     }
 
     private void FixedUpdate()
