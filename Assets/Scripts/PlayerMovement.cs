@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GameObject personaje;
     [SerializeField] private Transform pivoteCam;
     [SerializeField] private Transform playerGroundTransform;
-
+    [SerializeField] private Vector3 inicio;
 
     private PlayerInput input;
     private Rigidbody rb;
@@ -98,6 +98,17 @@ public class PlayerMovement : MonoBehaviour
             VamosRapido = true;
             fuerzaMovimiento = 15f;
             rb.linearVelocity *= 2f;
+        }
+
+        if (other.CompareTag("Win"))
+        {
+            Debug.Log("Has ganado");
+        }
+
+        if (other.CompareTag("Muerte"))
+        {
+            transform.position = inicio;
+            Debug.Log("Has muerto");
         }
     }
 

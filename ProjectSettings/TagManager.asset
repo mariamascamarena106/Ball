@@ -7,6 +7,8 @@ TagManager:
   - Lento
   - "R\xE1pido"
   - Ground
+  - Win
+  - Muerte
   layers:
   - Default
   - TransparentFX
