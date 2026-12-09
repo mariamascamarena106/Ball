@@ -45,12 +45,20 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.AddForce(fuerzaDireccion, ForceMode.Force);
 
+        if (VamosRapido)
+        {
+            rb.linearVelocity = new Vector3(
+                Mathf.Clamp(rb.linearVelocity.x, -25f, 25f),
+                Mathf.Clamp(rb.linearVelocity.y, -25f, 25f),
+                Mathf.Clamp(rb.linearVelocity.z, -25f, 25f));
+        }
+
         if (VamosLento)
         {
             rb.linearVelocity = new Vector3(
-                Mathf.Clamp(rb.linearVelocity.x, -2f, 5f),
-                Mathf.Clamp(rb.linearVelocity.y, -2f, 5f), 
-                Mathf.Clamp(rb.linearVelocity.z, -2f, 5f));
+                Mathf.Clamp(rb.linearVelocity.x, -2f, 2f),
+                Mathf.Clamp(rb.linearVelocity.y, -2f, 2f), 
+                Mathf.Clamp(rb.linearVelocity.z, -2f, 2f));
         }
     }
 
@@ -62,7 +70,6 @@ public class PlayerMovement : MonoBehaviour
         fuerzaDireccion.x = movement.x * fuerzaMovimiento;
         fuerzaDireccion.z = movement.y * fuerzaMovimiento;
 
-        Debug.Log("Movimiento: " + movement);
     }
 
 
@@ -82,10 +89,16 @@ public class PlayerMovement : MonoBehaviour
         {
             VamosLento = true;
             fuerzaMovimiento = 7f;
-           fuerzaSalto = 3.5f;
+            fuerzaSalto = 3.5f;
             rb.linearVelocity *= 0.2f;
         }
-        
+
+        if (other.CompareTag("Rápido"))
+        {
+            VamosRapido = true;
+            fuerzaMovimiento = 15f;
+            rb.linearVelocity *= 2f;
+        }
     }
 
     public void OnTriggerExit(Collider other)
@@ -97,5 +110,10 @@ public class PlayerMovement : MonoBehaviour
             fuerzaSalto = 5f;
         }
 
+        if (other.CompareTag("Rápido"))
+        {
+            VamosRapido = false;
+            fuerzaMovimiento = 11f;
+        }
     }
 }
