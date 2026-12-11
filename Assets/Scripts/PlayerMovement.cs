@@ -31,7 +31,9 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-     
+
+        transform.position = inicio;
+
         rb = GetComponent<Rigidbody>();
         input = GetComponent<PlayerInput>();
 
