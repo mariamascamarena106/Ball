@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movimiento")]
     [SerializeField] private float fuerzaSalto;
     [SerializeField] private float fuerzaMovimiento;
+    private float sensibilidadMouse = 0.12f;
+    private float inclinacion;
 
     [Header("Refs")]
     [SerializeField] private Camera camara;
@@ -15,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform pivoteCam;
     [SerializeField] private Transform playerGroundTransform;
     [SerializeField] private Vector3 inicio;
+
 
     private PlayerInput input;
     private Rigidbody rb;
@@ -24,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private bool VamosRapido;
     private InputAction mover;
     private InputAction saltar;
+    private InputAction mirar;
 
     void Start()
     {
@@ -33,12 +37,22 @@ public class PlayerMovement : MonoBehaviour
 
         mover = input.actions["Move"];
         saltar = input.actions["Jump"];
+        mirar = input.actions["Look"];
     }
 
     // Update is called once per frame
     void Update()
     {
-        IsGrounded = Physics.Raycast(playerGroundTransform.position, Vector3.down, 0.1f);
+        IsGrounded = Physics.Raycast(playerGroundTransform.position, Vector3.down, 0.15f);
+
+        GirarCamara();
+
+        if (transform.position.y <= -10f)
+        {
+            transform.position = inicio;
+            Debug.Log("Has muerto");
+            rb.linearVelocity = new Vector3(0f, 0f, 0f);
+        }
     }
 
     private void FixedUpdate()
@@ -65,11 +79,13 @@ public class PlayerMovement : MonoBehaviour
     
     public void OnMovement(InputAction.CallbackContext context)
     {
+        Vector2 entrada = context.ReadValue<Vector2>();
         Vector3 movement = context.ReadValue<Vector2>();
 
-        fuerzaDireccion.x = movement.x * fuerzaMovimiento;
-        fuerzaDireccion.z = movement.y * fuerzaMovimiento;
+        Vector3 direccion = transform.right * entrada.x + transform.forward * entrada.y;
 
+        direccion = Vector3.ClampMagnitude(direccion, 1f);
+        fuerzaDireccion = direccion * fuerzaMovimiento;
     }
 
 
@@ -82,7 +98,20 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector3.up * fuerzaSalto, ForceMode.Impulse);
         }
     }
+    void GirarCamara()
+    {
+        Vector2 delta = mirar.ReadValue<Vector2>();
 
+        transform.Rotate(Vector3.up * delta.x * sensibilidadMouse);
+
+
+        inclinacion -= (delta.y * sensibilidadMouse);
+
+        inclinacion = Mathf.Clamp(inclinacion, -50f, 50f);
+
+        pivoteCam.localRotation = Quaternion.Euler(inclinacion, 180f, 0f);
+
+    }
     public void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Lento"))
@@ -125,6 +154,7 @@ public class PlayerMovement : MonoBehaviour
         {
             VamosRapido = false;
             fuerzaMovimiento = 11f;
+            fuerzaSalto = 5f;
         }
     }
 }
